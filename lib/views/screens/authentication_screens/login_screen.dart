@@ -1,4 +1,5 @@
 import "package:flutter/material.dart";
+import "package:flutter_frontend/views/screens/authentication_screens/register_screen.dart";
 import "package:google_fonts/google_fonts.dart";
 
 class LoginScreen extends StatelessWidget {
@@ -143,12 +144,20 @@ class LoginScreen extends StatelessWidget {
                     letterSpacing: 1,
                   ),
                 ),
-                Text(
-                  "Sign Up",
-                  style: GoogleFonts.getFont(
-                    "Roboto",
-                    color: Colors.deepPurple,
-                    letterSpacing: 1,
+                InkWell(
+                  onTap: () {
+                    Navigator.push(
+                        context, MaterialPageRoute(builder: (context) {
+                      return RegisterScreen();
+                    }));
+                  },
+                  child: Text(
+                    "Sign Up",
+                    style: GoogleFonts.getFont(
+                      "Roboto",
+                      color: Colors.deepPurple,
+                      letterSpacing: 1,
+                    ),
                   ),
                 ),
               ],
