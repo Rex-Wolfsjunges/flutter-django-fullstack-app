@@ -1,4 +1,5 @@
 import "package:flutter/material.dart";
+import "package:flutter_frontend/views/screens/authentication_screens/login_screen.dart";
 import "package:google_fonts/google_fonts.dart";
 
 class RegisterScreen extends StatelessWidget {
@@ -65,6 +66,43 @@ class RegisterScreen extends StatelessWidget {
                   padding: const EdgeInsets.all(10.0),
                   child: Image.asset(
                     "assets/icons/email.png",
+                    width: 20,
+                    height: 20,
+                  ),
+                ),
+              ),
+            ),
+            SizedBox(height: 20),
+            Align(
+              alignment: Alignment.topLeft,
+              child: Text(
+                "Full Name",
+                style: GoogleFonts.getFont(
+                  "Nunito Sans",
+                  fontWeight: FontWeight.w600,
+                  letterSpacing: 0.2,
+                ),
+              ),
+            ),
+            TextFormField(
+              decoration: InputDecoration(
+                fillColor: Colors.white,
+                filled: true,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                focusedBorder: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                labelText: "Enter Your Full Name",
+                labelStyle: GoogleFonts.getFont(
+                  "Nunito Sans",
+                  fontSize: 14,
+                  letterSpacing: 0.1,
+                ),
+                prefixIcon: Padding(
+                  padding: const EdgeInsets.all(10.0),
+                  child: Image.asset(
+                    "assets/icons/user.jpeg",
                     width: 20,
                     height: 20,
                   ),
@@ -143,12 +181,24 @@ class RegisterScreen extends StatelessWidget {
                     letterSpacing: 1,
                   ),
                 ),
-                Text(
-                  "Sign In",
-                  style: GoogleFonts.getFont(
-                    "Roboto",
-                    color: Colors.deepPurple,
-                    letterSpacing: 1,
+                InkWell(
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) {
+                          return LoginScreen();
+                        },
+                      ),
+                    );
+                  },
+                  child: Text(
+                    "Sign In",
+                    style: GoogleFonts.getFont(
+                      "Roboto",
+                      color: Colors.deepPurple,
+                      letterSpacing: 1,
+                    ),
                   ),
                 ),
               ],
