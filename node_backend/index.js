@@ -1,11 +1,9 @@
 const express = require("express");
 const mongoose = require("mongoose");
-const hellRoute = require("./routes/hello");
 
 const DB = "mongodb+srv://rex19960408_db_user:69o124dlHuWkTa9h@cluster0.5vqexd0.mongodb.net/?appName=Cluster0"
 
 const app = express();
-app.use(hellRoute);
 
 mongoose.connect(DB).then(() => {
   console.log("MongoDB Connected");
